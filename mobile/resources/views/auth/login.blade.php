@@ -3,8 +3,8 @@
     <div class="relative mx-auto w-full max-w-[450px] h-screen bg-slate-50 flex flex-col p-6">
 
         <div class="mb-10">
-            <h1 class="text-3xl font-black text-slate-800 tracking-tight">Connexion<span class="text-blue-600">.</span></h1>
-            <p class="text-slate-500 text-sm">Heureux de vous revoir, technicien.</p>
+            <h1 class="text-3xl font-black text-slate-800 tracking-tight">Connexion</h1>
+            <p class="text-slate-500 text-sm">Heureux de vous revoir, technicien</p>
         </div>
 
         <form action="{{ route('login') }}" method="POST" class="space-y-4">
