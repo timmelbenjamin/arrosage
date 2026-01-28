@@ -24,10 +24,10 @@
                 <div class="space-y-2">
                     <label class="text-xs font-bold uppercase tracking-wider text-slate-400 pl-1">Sous-Zone associée</label>
                     <div class="relative">
-                        <select id="sousZoneSelect" name="sous_zone_id" required
+                        <select id="sousZoneSelect" name="sous_zones_id" required
                             class="w-full bg-white border-none rounded-2xl py-4 px-6 shadow-sm focus:ring-2 focus:ring-emerald-500 transition-all appearance-none cursor-pointer">
                             @foreach($sousZones as $sz)
-                                <option value="{{ $sz->id }}" {{ old('sous_zone_id', request('sous_zone_id', $station->{'sous_zone_id'})) == $sz->id ? 'selected' : '' }}>
+                                <option value="{{ $sz->id }}" {{ old('sous_zones_id', request('sous_zones_id', $station->{'sous_zones_id'})) == $sz->id ? 'selected' : '' }}>
                                     {{ $sz->nom }}
                                 </option>
                             @endforeach

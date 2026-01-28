@@ -12,7 +12,7 @@ class Station extends Model
 
     protected $fillable = [
         'nom',
-        'sous_zone_id', 
+        'sous_zones_id', 
         'lat',
         'long',
         'type',
@@ -24,7 +24,7 @@ class Station extends Model
 
     public function sousZone()
     {
-        return $this->belongsTo(SousZone::class, 'sous-zone_id');
+        return $this->belongsTo(SousZone::class, 'sous_zones_id');
     }
 
     protected $casts = [
