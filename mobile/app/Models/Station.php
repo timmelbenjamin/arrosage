@@ -12,7 +12,7 @@ class Station extends Model
 
     protected $fillable = [
         'nom',
-        'sous-zone_id', 
+        'sous_zone_id', 
         'lat',
         'long',
         'type',

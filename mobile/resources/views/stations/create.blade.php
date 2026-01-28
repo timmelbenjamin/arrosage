@@ -23,7 +23,7 @@
                 <div class="space-y-2">
                     <label class="text-xs font-bold uppercase tracking-wider text-slate-400 pl-1">Sous-Zone associée</label>
                     <div class="relative">
-                        <select id="sousZoneSelect" name="sous-zone_id" required
+                        <select id="sousZoneSelect" name="sous_zone_id" required
                             class="w-full bg-white border-none rounded-2xl py-4 px-6 shadow-sm focus:ring-2 focus:ring-emerald-500 transition-all appearance-none cursor-pointer">
                             <option value="">Choisir une sous-zone...</option>
                             @foreach($sousZones as $sz)
