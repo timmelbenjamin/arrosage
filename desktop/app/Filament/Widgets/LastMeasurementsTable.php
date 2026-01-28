@@ -16,7 +16,7 @@ class LastMeasurementsTable extends BaseWidget
     public ?Model $record = null;
 
     protected static ?string $heading = '2 dernières mesures par capteur';
-    protected int | string | array $columnSpan = 'full';
+    protected ?string $maxHeight = '300px';
     protected static bool $isDiscovered = false;
 
     public function table(Table $table): Table
