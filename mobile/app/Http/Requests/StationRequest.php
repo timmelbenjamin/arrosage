@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StationRequest extends FormRequest
+{
+    public function authorize()
+    {
+        return true;
+    }
+
+    public function rules()
+    {
+        return [
+            'nom' => 'required|string|max:255',
+            'sous-zone_id' => 'required|exists:sous_zones,id',
+            'type' => 'required|string',
+            'lat' => 'required|numeric',
+            'long' => 'required|numeric',
+        ];
+    }
+}
