@@ -32,7 +32,7 @@ class SousZone extends Model
 
     public function stations()
     {
-        return $this->hasMany(Station::class, 'sous-zone_id');
+        return $this->hasMany(Station::class, 'sous_zones_id');
     }
 
     public static function getKcValue(string $type): float

@@ -210,7 +210,7 @@ else if (ctx.type === 'subzone') {
 
             urlParams.set('lat', pos.lat);
             urlParams.set('long', pos.lng);
-            urlParams.set('sous_zone_id', ctx.data.subZoneId);
+            urlParams.set('sous_zones_id', ctx.data.subZoneId);
 
             const editId = urlParams.get('edit_id');
             let targetUrl = editId

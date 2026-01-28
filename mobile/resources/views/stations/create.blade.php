@@ -105,6 +105,8 @@
 
             let url = "{{ url('stations/select-position') }}/" + szId;
             url += "?nom=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+            url += "&sous_zones_id=" + szId; 
+
 
             window.location.href = url;
         });
