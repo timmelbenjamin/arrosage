@@ -1,14 +1,11 @@
 <x-app-layout>
-    <div class="relative mx-auto w-full max-w-[450px] h-screen bg-white flex flex-col overflow-hidden">
+    <div class="fixed inset-0 mx-auto w-full max-w-[450px] h-[100dvh] bg-white flex flex-col overflow-hidden">
 
         <div class="relative h-72 bg-slate-900 overflow-hidden">
-            @if($sousZone->image)
-                <img src="{{ asset('storage/' . $sousZone->image) }}" class="w-full h-full object-cover opacity-70">
-            @else
+                 
                 <div class="w-full h-full flex items-center justify-center bg-slate-800">
                     <i class="fa-solid fa-layer-group text-slate-600 text-5xl"></i>
                 </div>
-            @endif
 
             <a href="{{ route('zones.show', $sousZone->id_zone) }}" class="absolute top-6 left-6 w-12 h-12 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl flex items-center justify-center text-white active:scale-90 transition-all z-20">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -24,6 +21,14 @@
                 </div>
                 <h1 class="text-3xl font-black text-slate-800 tracking-tight">{{ $sousZone->nom }}</h1>
             </div>
+
+            @if($sousZone->image)
+                <div class="w-full bg-slate-200/50 rounded-[2rem] overflow-hidden mb-8 border-4 border-white shadow-lg h-48">
+                <img src="{{ asset('storage/' . $sousZone->image) }}"
+                    class="w-full h-full object-cover"
+                    alt="Vue de {{ $sousZone->nom }}">
+            </div> 
+            @endif
 
             <div class="grid grid-cols-2 gap-4 mb-8">
                 <div class="bg-white p-5 rounded-[2rem] shadow-sm border border-slate-100">

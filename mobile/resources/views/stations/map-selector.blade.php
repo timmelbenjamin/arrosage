@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="relative mx-auto w-full max-w-[450px] h-screen overflow-hidden bg-slate-200">
+<div class="fixed inset-0 mx-auto w-full max-w-[450px] h-[100dvh] bg-slate-50 flex flex-col overflow-hidden overscroll-none">
         <div id="map" class="absolute inset-0 z-0"></div>
 
         <div class="absolute top-4 left-4 right-4 z-[1000]">

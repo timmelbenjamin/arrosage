@@ -79,16 +79,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const capteurIcon = L.divIcon({
         className: 'custom-div-icon',
-        html: `<div class="capteur-radar-wrapper"><div class="capteur-pulse"></div><div class="capteur-dot"></div></div>`,
+        html: `<div class="capteur-radar-wrapper"><div class="capteur-dot"></div></div>`,
         iconSize: [20, 20],
         iconAnchor: [10, 10]
     });
 
     function updateCapteurOnMap(data) {
         if (!data.latitude || !data.longitude) return;
-        const name = data.deviceName;
-        const popupContent = `<div class="p-2 text-center font-bold text-emerald-600">${name}</div>`;
+const name = data.deviceName;
+        const sensorId = data.id; 
+        
+        const baseUrl = window.routeCapteurShow || "capteurs/:id";
+        const sensorUrl = baseUrl.replace(':id', sensorId);
 
+        const popupContent = `
+            <div class="p-2 text-center">
+                <a href="${sensorUrl}" class="block group" style="text-decoration: none;">
+                    <div class="font-black text-emerald-600 group-hover:text-emerald-800 uppercase tracking-tight transition-colors">
+                        ${name}
+                    </div>
+                </a>
+            </div>
+        `;
         if (capteursMarkers[name]) {
             capteursMarkers[name].setLatLng([data.latitude, data.longitude]);
             capteursMarkers[name].getPopup().setContent(popupContent);

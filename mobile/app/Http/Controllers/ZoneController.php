@@ -4,54 +4,46 @@ namespace App\Http\Controllers;
 
 use App\Models\Zone;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage; // N'oublie pas d'ajouter l'import en haut du fichier
+use App\Http\Requests\ZoneRequest; 
+use Illuminate\Support\Facades\Storage;
 
 class ZoneController extends Controller
 {
     public function index()
     {
-        $zones = Zone::all();
-        return view('zones.index', compact('zones'));
+        return view('zones.index', ['zones' => Zone::all()]);
     }
 
     public function create(Request $request)
     {
-        // Récupérer les données du formulaire (nom et position venant de la carte)
-        $name = $request->query('name');
-        $position = $request->query('position');
-
-        return view('zones.create', compact('name', 'position'));
+        return view('zones.create', [
+            'name' => $request->query('name'),
+            'position' => $request->query('position')
+        ]);
     }
 
     public function selectPosition(Request $request)
     {
-        $name = $request->query('name');
-        $zoneId = $request->query('zone_id'); // On récupère l'ID s'il existe
-        return view('zones.map-selector', compact('name', 'zoneId'));
+        return view('zones.map-selector', [
+            'name' => $request->query('name'),
+            'zoneId' => $request->query('zone_id')
+        ]);
     }
 
-    public function store(Request $request)
+    public function store(ZoneRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'position' => 'required|json',
-            'image' => 'nullable|image|max:5120', // 5MB max
-        ]);
-
-        $imagePath = null;
-
-        // Gestion de l'upload d'image (plus tard)
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('zones', 'public');
-        }
-
-        Zone::create([
+        $data = [
             'nom' => $request->name,
             'position' => $request->position,
-            'image' => $imagePath,
-        ]);
+        ];
 
-        return redirect()->route('zones.index')->with('success', 'Zone créée avec succès !');
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('zones', 'public');
+        }
+
+        Zone::create($data);
+
+        return redirect()->route('zones.index')->with('success', 'Zone créée !');
     }
 
     public function show(Zone $zone)
@@ -61,27 +53,22 @@ class ZoneController extends Controller
 
     public function edit(Zone $zone)
     {
-        // On récupère le nom et la position (si on revient de la map selector)
-        $name = request('name', $zone->nom);
-        $position = request('position', json_encode($zone->position));
-
-        return view('zones.edit', compact('zone', 'name', 'position'));
+        return view('zones.edit', [
+            'zone' => $zone,
+            'name' => request('name', $zone->nom),
+            'position' => request('position', json_encode($zone->position))
+        ]);
     }
 
-    public function update(Request $request, Zone $zone)
+    public function update(ZoneRequest $request, Zone $zone)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'position' => 'required|json',
-            'image' => 'nullable|image|max:2048',
-        ]);
-
         $data = [
             'nom' => $request->name,
             'position' => json_decode($request->position),
         ];
 
         if ($request->hasFile('image')) {
+            if ($zone->image) Storage::disk('public')->delete($zone->image);
             $data['image'] = $request->file('image')->store('zones', 'public');
         }
 
@@ -92,16 +79,15 @@ class ZoneController extends Controller
 
     public function destroy(Zone $zone)
     {
-        $zone->sousZones()->delete();
-        // 1. On supprime l'image du stockage si elle existe
-        if ($zone->image) {
-            Storage::disk('public')->delete($zone->image);
-        }
+        $zone->sousZones()->each(function($sousZone) {
+            if($sousZone->image) Storage::disk('public')->delete($sousZone->image);
+            $sousZone->delete();
+        });
 
-        // 2. On supprime la ligne en base de données
+        if ($zone->image) Storage::disk('public')->delete($zone->image);
+        
         $zone->delete();
 
-        // 3. Retour à la liste avec un message
-        return redirect()->route('zones.index')->with('success', 'Zone supprimée avec succès.');
+        return redirect()->route('zones.index')->with('success', 'Zone supprimée.');
     }
 }

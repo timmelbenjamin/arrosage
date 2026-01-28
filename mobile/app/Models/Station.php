@@ -10,13 +10,9 @@ class Station extends Model
 {
     use HasFactory;
 
-    /**
-     * Les attributs qui peuvent être assignés en masse.
-     * On y retrouve tes champs techniques : débit, uniformité, RU, etc.
-     */
     protected $fillable = [
         'nom',
-        'sous-zone_id', // Note le tiret conforme à ta bdd
+        'sous_zones_id', 
         'lat',
         'long',
         'type',
@@ -25,20 +21,12 @@ class Station extends Model
         'RU_mm',
     ];
 
-    /**
-     * Relation avec la Sous-Zone.
-     * Une station appartient à une seule sous-zone.
-     */
+
     public function sousZone()
     {
-        // On précise la clé étrangère car elle contient un tiret
-        return $this->belongsTo(SousZone::class, 'sous-zone_id');
+        return $this->belongsTo(SousZone::class, 'sous_zones_id');
     }
 
-    /**
-     * Optionnel : Casts pour garantir que les valeurs numériques
-     * restent des nombres (float/int) et non des chaînes de caractères.
-     */
     protected $casts = [
         'lat' => 'double',
         'long' => 'double',
@@ -46,4 +34,25 @@ class Station extends Model
         'uniformite' => 'float',
         'RU_mm' => 'float',
     ];
+
+    public static function getSpecsByType(string $type): array
+{
+    return match ($type) {
+        'goutte à goutte' => [
+            'debit'      => 2.5,
+            'uniformite' => 95,
+            'RU_mm'      => 10,
+        ],
+        'à flot' => [
+            'debit'      => 1200,
+            'uniformite' => 60,
+            'RU_mm'      => 40,
+        ],
+        default => [
+            'debit'      => 0,
+            'uniformite' => 0,
+            'RU_mm'      => 0,
+        ]
+    };
+}
 }

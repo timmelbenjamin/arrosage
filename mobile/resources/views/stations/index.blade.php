@@ -1,6 +1,5 @@
 <x-app-layout>
-    <div class="relative mx-auto w-full max-w-[450px] h-screen bg-slate-50 flex flex-col">
-
+<div class="fixed inset-0 mx-auto w-full max-w-[450px] h-[100dvh] bg-slate-50 flex flex-col overflow-hidden overscroll-none">
         <header class="bg-white p-6 pb-4 shadow-sm z-20">
             <div class="flex justify-between items-center mb-6">
                 <h1 class="text-2xl font-black text-slate-800 tracking-tight">Stations</h1>
@@ -8,14 +7,6 @@
                 <a href="{{ route('stations.create') }}" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-lg shadow-emerald-200 active:scale-95 transition-all">
                     <i class="fa-solid fa-plus mr-1"></i> CRÉER UNE STATION
                 </a>
-            </div>
-
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
-                </span>
-                <input type="text" placeholder="Rechercher une station..."
-                    class="w-full bg-slate-100 border-none rounded-2xl py-3 pl-11 pr-4 text-sm focus:ring-2 focus:ring-emerald-500 transition-all">
             </div>
         </header>
 
@@ -67,9 +58,6 @@
             </div>
             @empty
             <div class="text-center py-20">
-                <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fa-solid fa-microchip text-emerald-200 text-2xl"></i>
-                </div>
                 <p class="text-slate-400 font-bold">Aucune station enregistrée</p>
                 <p class="text-slate-300 text-xs mt-1 px-10">Ajoutez votre première station</p>
             </div>
@@ -81,7 +69,7 @@
             <div class="flex justify-around items-center p-3 rounded-[2rem] shadow-2xl border border-white/50 bg-white/85 backdrop-blur-md">
                 <a href="{{ url('/') }}" class="flex flex-col items-center gap-1 active:scale-90 transition-transform group text-slate-400">
                     <div class="w-12 h-8 flex items-center justify-center rounded-2xl group-hover:bg-slate-100 transition-colors">
-                        <i class="fa-solid fa-tree text-lg"></i>
+                        <i class="fa-solid fa-map-location-dot text-lg"></i>
                     </div>
                     <span class="text-[11px] font-bold uppercase tracking-widest">Carte</span>
                 </a>

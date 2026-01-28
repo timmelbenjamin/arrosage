@@ -22,10 +22,9 @@ class SousZone extends Model
     ];
 
     protected $casts = [
-        'position' => 'array', // Indispensable pour Leaflet
+        'position' => 'array', 
     ];
 
-    // Relation inverse : une sous-zone appartient à une zone
     public function zone()
     {
         return $this->belongsTo(Zone::class, 'id_zone');
@@ -33,6 +32,16 @@ class SousZone extends Model
 
     public function stations()
     {
-        return $this->hasMany(Station::class, 'sous-zone_id');
+        return $this->hasMany(Station::class, 'sous_zones_id');
+    }
+
+    public static function getKcValue(string $type): float
+    {
+        return match ($type) {
+            'PELOUSE'    => 1.0,
+            'FLORAL'     => 1.2,
+            'ARBRE'      => 0.75,
+            default      => 1.0,
+        };
     }
 }

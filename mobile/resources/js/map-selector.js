@@ -1,13 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
     
-    // 1. Récupération du contexte
     const ctx = window.mapSelectorContext;
     if (!ctx) return;
 
     const mapElement = document.getElementById('mapSelector') || document.getElementById('map');
     if (!mapElement) return;
 
-    // 2. Initialisation de la carte
     const map = L.map(mapElement.id, {
         zoomControl: false,
         attributionControl: false,
@@ -19,23 +17,17 @@ document.addEventListener('DOMContentLoaded', function() {
         maxNativeZoom: 19
     }).addTo(map);
 
-    // Force le recalcul de la taille
     setTimeout(() => {
         map.invalidateSize();
     }, 100);
 
-    // 3. Variables communes
     const btnConfirm = document.getElementById('btnConfirm');
     let markers = [];
     let latlngs = [];
     let polygon = null;
 
-    // ========================================
-    // CAS A : SÉLECTION DE ZONE (Polygone)
-    // ========================================
     if (ctx.type === 'zone') {
         
-        // Gestion du clic pour dessiner
         map.on('click', function(e) {
             const marker = L.marker(e.latlng).addTo(map);
             markers.push(marker);
@@ -44,7 +36,6 @@ document.addEventListener('DOMContentLoaded', function() {
             updateButton();
         });
 
-        // Reset
         window.resetMap = function() {
             markers.forEach(m => map.removeLayer(m));
             if (polygon) map.removeLayer(polygon);
@@ -55,7 +46,6 @@ document.addEventListener('DOMContentLoaded', function() {
             btnConfirm.classList.replace('bg-emerald-500', 'bg-slate-400');
         };
 
-        // Validation
         btnConfirm.addEventListener('click', function() {
             const posJson = JSON.stringify(latlngs);
             const name = encodeURIComponent(ctx.data.name);
@@ -69,19 +59,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-// ========================================
-// CAS B : SÉLECTION DE SOUS-ZONE (Polygone dans zone parente)
-// ========================================
+
 else if (ctx.type === 'subzone') {
     
-    // 🔍 DEBUG : Vérifier le format des données
     console.log('Parent Zone:', ctx.data.parentZone);
     console.log('Type:', typeof ctx.data.parentZone);
     
-    // Dessiner la zone parente en pointillés
     let parentZone = ctx.data.parentZone;
     
-    // ✅ FIX : Parser si c'est une string JSON
     if (typeof parentZone === 'string') {
         try {
             parentZone = JSON.parse(parentZone);
@@ -108,12 +93,10 @@ else if (ctx.type === 'subzone') {
         console.warn('⚠️ Zone parente invalide ou vide:', parentZone);
     }
 
-    // Dessiner les sous-zones existantes
     if (ctx.data.existingSubZones) {
         ctx.data.existingSubZones.forEach(sub => {
             let subPosition = sub.position;
             
-            // ✅ FIX : Parser si c'est une string
             if (typeof subPosition === 'string') {
                 try {
                     subPosition = JSON.parse(subPosition);
@@ -139,7 +122,6 @@ else if (ctx.type === 'subzone') {
 
     const randomColor = ctx.data.color || '#' + Math.floor(Math.random() * 16777215).toString(16);
 
-    // Gestion du clic pour dessiner
     map.on('click', function(e) {
         const marker = L.marker(e.latlng).addTo(map);
         markers.push(marker);
@@ -148,7 +130,6 @@ else if (ctx.type === 'subzone') {
         updateButton();
     });
 
-    // Reset
     window.resetMap = function() {
         markers.forEach(m => map.removeLayer(m));
         if (polygon) map.removeLayer(polygon);
@@ -159,7 +140,6 @@ else if (ctx.type === 'subzone') {
         btnConfirm.classList.replace('bg-emerald-500', 'bg-slate-400');
     };
 
-    // Validation
     btnConfirm.addEventListener('click', function() {
         const params = new URLSearchParams(ctx.data.inputs);
         params.set('position', JSON.stringify(latlngs));
@@ -174,7 +154,6 @@ else if (ctx.type === 'subzone') {
         window.location.href = `${targetUrl}?${params.toString()}`;
     });
 
-    // Retour
     window.goBack = function() {
         const params = new URLSearchParams(ctx.data.inputs);
         const subZoneId = params.get('id');
@@ -188,14 +167,10 @@ else if (ctx.type === 'subzone') {
     };
 }
 
-    // ========================================
-    // CAS C : SÉLECTION DE STATION (Point dans sous-zone)
-    // ========================================
     else if (ctx.type === 'station') {
         
         let marker = null;
 
-        // Dessiner la sous-zone parente
         if (ctx.data.subZonePosition) {
             const poly = L.polygon(ctx.data.subZonePosition, {
                 color: '#10b981',
@@ -211,7 +186,6 @@ else if (ctx.type === 'subzone') {
             }, 150);
         }
 
-        // Gestion du clic pour placer le marqueur
         map.on('click', function(e) {
             if (marker) map.removeLayer(marker);
 
@@ -228,7 +202,6 @@ else if (ctx.type === 'subzone') {
             btnConfirm.classList.replace('bg-slate-400', 'bg-emerald-600');
         });
 
-        // Validation
         btnConfirm.addEventListener('click', function() {
             if (!marker) return;
 
@@ -237,7 +210,7 @@ else if (ctx.type === 'subzone') {
 
             urlParams.set('lat', pos.lat);
             urlParams.set('long', pos.lng);
-            urlParams.set('sous_zone_id', ctx.data.subZoneId);
+            urlParams.set('sous_zones_id', ctx.data.subZoneId);
 
             const editId = urlParams.get('edit_id');
             let targetUrl = editId
@@ -247,13 +220,8 @@ else if (ctx.type === 'subzone') {
             window.location.href = `${targetUrl}?${urlParams.toString()}`;
         });
 
-        // Retour
         window.goBack = () => window.history.back();
     }
-
-    // ========================================
-    // FONCTIONS UTILITAIRES
-    // ========================================
 
     function drawPolygon(color) {
         if (polygon) map.removeLayer(polygon);

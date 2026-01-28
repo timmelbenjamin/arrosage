@@ -1,6 +1,5 @@
 <x-app-layout>
-    <div class="relative mx-auto w-full max-w-[450px] h-screen overflow-hidden bg-white shadow-[0_0_50px_rgba(0,0,0,0.1)] flex flex-col">
-
+<div class="fixed inset-0 mx-auto w-full max-w-[450px] h-[100dvh] overflow-hidden bg-white shadow-2xl flex flex-col overscroll-none">
         <header class="absolute top-4 left-0 right-0 z-[1000] px-4 text-center">
             @auth
             <a href="{{ route('profil') }}" class="inline-flex w-11 h-11 items-center justify-center bg-blue-600 text-white rounded-xl shadow-lg active:scale-95 transition-transform">

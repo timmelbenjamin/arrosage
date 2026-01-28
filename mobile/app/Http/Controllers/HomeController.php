@@ -11,7 +11,7 @@ class HomeController extends Controller
     public function index()
     {
         $zones = Zone::with('sousZones.stations')->get();
-        $capteurs = Capteur::all(); // Récupère tous les capteurs en base
+        $capteurs = Capteur::all(); 
         return view('accueil', compact('zones', 'capteurs'));
     }
 }

@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="relative mx-auto w-full max-w-[450px] h-screen bg-slate-50 flex flex-col">
+<div class="fixed inset-0 mx-auto w-full max-w-[450px] h-[100dvh] bg-slate-50 flex flex-col overflow-hidden overscroll-none">
 
         <div class="relative h-48 bg-emerald-600 overflow-hidden">
             <div class="absolute inset-0 z-0"></div>
@@ -11,7 +11,6 @@
             </a>
 
             <div class="absolute bottom-6 left-6 right-6 z-10 pointer-events-none">
-                <span class="text-[10px] font-bold text-emerald-200 uppercase tracking-widest block mb-1">Station d'arrosage</span>
                 <h1 class="text-3xl font-black text-white tracking-tight">{{ $station->nom }}</h1>
             </div>
         </div>
@@ -82,13 +81,12 @@
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script>
             window.mapContext = {
-                type: 'station', // Type hybride
+                type: 'station', 
                 data: {
                     station: {
                         lat: {{ $station->lat ?? 'null' }},
                         lng: {{ $station->long ?? 'null' }}
                     },
-                    // On passe aussi le polygone de la sous-zone parente
                     zone: @json($station->sousZone ? $station->sousZone->position : [])
                 }
             };

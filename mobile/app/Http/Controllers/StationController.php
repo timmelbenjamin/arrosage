@@ -5,101 +5,62 @@ namespace App\Http\Controllers;
 use App\Models\Station;
 use App\Models\SousZone;
 use Illuminate\Http\Request;
+use App\Http\Requests\StationRequest; 
 
 class StationController extends Controller
 {
-    /**
-     * Affiche la liste des stations.
-     */
     public function index()
     {
-        // On récupère les stations avec leur sous-zone liée
-        $stations = Station::with('sousZone')->get();
-
-        return view('stations.index', compact('stations'));
+        return view('stations.index', ['stations' => Station::with('sousZone')->get()]);
     }
 
-    public function create(Request $request)
+    public function create()
     {
-        $sousZones = SousZone::all();
-        return view('stations.create', compact('sousZones'));
+        return view('stations.create', ['sousZones' => SousZone::all()]);
     }
 
-    // Nouvelle méthode pour afficher le sélecteur de position
     public function selectPosition($sousZoneId)
     {
-        $sousZone = SousZone::findOrFail($sousZoneId);
-        return view('stations.map-selector', compact('sousZone'));
+        return view('stations.map-selector', ['sousZone' => SousZone::findOrFail($sousZoneId)]);
     }
 
     public function show(Station $station)
     {
-        // On charge la sous-zone pour avoir accès à son nom
-        $station->load('sousZone');
-        return view('stations.show', compact('station'));
+        return view('stations.show', ['station' => $station->load('sousZone')]);
     }
 
-    public function store(Request $request)
+    public function store(StationRequest $request)
     {
-        $request->validate([
-            'nom' => 'required',
-            'sous-zone_id' => 'required',
-            'type' => 'required',
-            'lat' => 'required|numeric',
-            'long' => 'required|numeric',
-        ]);
+        $data = $request->validated();
+        
+        $specs = Station::getSpecsByType($request->type);
+        
+        Station::create(array_merge($data, $specs));
 
-        // Attention aux noms de colonnes dans ta table (tirets vs underscores)
-        Station::create([
-            'nom' => $request->nom,
-            'sous-zone_id' => $request->input('sous-zone_id'),
-            'type' => $request->type,
-            'lat' => $request->lat,
-            'long' => $request->long,
-            // Valeurs par défaut pour les autres champs si non fournis
-            'debit' => 0,
-            'uniformite' => 0,
-            'RU_mm' => 0
-        ]);
-
-        return redirect()->route('stations.index');
+        return redirect()->route('stations.index')->with('success', 'Station créée !');
     }
 
-    public function edit(Request $request, Station $station)
+    public function edit(Station $station)
     {
-        $sousZones = SousZone::all();
-        return view('stations.edit', compact('station', 'sousZones'));
+        return view('stations.edit', [
+            'station' => $station,
+            'sousZones' => SousZone::all()
+        ]);
     }
 
-    public function update(Request $request, Station $station)
+    public function update(StationRequest $request, Station $station)
     {
-        $validated = $request->validate([
-            'nom' => 'required',
-            'sous-zone_id' => 'required',
-            'type' => 'required',
-            'lat' => 'required|numeric',
-            'long' => 'required|numeric',
-        ]);
+        $data = $request->validated();
+        $specs = Station::getSpecsByType($request->type);
 
-        // Update en gérant le nom de la colonne avec tiret
-        $station->update([
-            'nom' => $request->nom,
-            'sous-zone_id' => $request->input('sous-zone_id'),
-            'type' => $request->type,
-            'lat' => $request->lat,
-            'long' => $request->long,
-        ]);
+        $station->update(array_merge($data, $specs));
 
-        return redirect()->route('stations.show', $station->id)
-            ->with('success', 'Station mise à jour !');
+        return redirect()->route('stations.show', $station->id)->with('success', 'Station mise à jour !');
     }
 
     public function destroy(Station $station)
     {
-
         $station->delete();
-
-        // 3. Retour à la liste avec un message
         return redirect()->route('stations.index')->with('success', 'Station supprimée');
     }
 }
