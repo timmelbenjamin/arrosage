@@ -16,36 +16,32 @@ class WeatherChart extends Widget
     protected static bool $isDiscovered = false;
 
     protected function getViewData(): array
-    {
-        $data = MeteoPrevision::where('timestamp', '>=', now()->startOfDay())
-            ->where('timestamp', '<=', now()->addDays(7)->endOfDay())
-            ->orderBy('timestamp', 'asc')
-            ->get()
-            // On groupe par jour pour calculer les moyennes quotidiennes
-            ->groupBy(fn($item) => $item->timestamp->format('Y-m-d'));
+{
+    // On récupère les 7 prochains jours (aujourd'hui inclus)
+    $forecastsData = MeteoPrevision::where('timestamp', '>=', now()->startOfDay())
+        ->orderBy('timestamp', 'asc')
+        ->limit(8) // Aujourd'hui + 7 jours
+        ->get();
 
-        $forecasts = [];
-
-        foreach ($data as $date => $dayItems) {
-            $avgTemp = $dayItems->avg('t_c');
-            $totalRain = $dayItems->sum('pluie_mm');
-            $avgProba = $dayItems->avg('proba_pluie');
-
-            // Logique d'icône simplifiée
-            $condition = 'sunny';
-            if ($avgProba > 50 || $totalRain > 2) $condition = 'rainy';
-            elseif ($avgProba > 20) $condition = 'cloudy';
-
-            $forecasts[] = [
-                'date' => Carbon::parse($date),
-                'temp' => round($avgTemp, 1),
-                'rain' => round($totalRain, 1),
-                'condition' => $condition,
-            ];
-        }
+    $forecasts = $forecastsData->map(function ($item) {
+        // Logique d'icône basée sur les seuils que tu as définis
+        $condition = 'sunny';
+        if ($item->proba_pluie > 50 || $item->pluie_mm > 2) $condition = 'rainy';
+        elseif ($item->proba_pluie > 20) $condition = 'cloudy';
 
         return [
-            'forecasts' => $forecasts,
+            'date' => Carbon::parse($item->timestamp),
+            'temp' => round($item->t_c, 1),
+            'rain' => round($item->pluie_mm, 1),
+            'proba' => round($item->proba_pluie),
+            'wind' => round($item->vent_ms, 1),
+            'humidity' => $item->hr_pct,
+            'condition' => $condition,
         ];
-    }
+    });
+
+    return [
+        'forecasts' => $forecasts,
+    ];
+}
 }

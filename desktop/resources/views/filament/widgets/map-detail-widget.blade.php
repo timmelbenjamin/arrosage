@@ -1,66 +1,37 @@
 <x-filament-widgets::widget>
     <x-filament::section>
-        <div wire:ignore>
-            {{-- On utilise un ID unique basé sur l'ID de la sous-zone pour éviter les conflits --}}
-            <div id="map-{{ $record->id }}"
-                 style="height: 400px; width: 100%; background: #1a1a1a; border-radius: 8px;">
-            </div>
+        <x-slot name="heading">Prévisions Météo</x-slot>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 text-center">
+            @foreach($forecasts as $forecast)
+                <div class="flex flex-col items-center p-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                    <span class="text-sm font-medium text-gray-500 uppercase">
+                        {{ $forecast['date']->isoFormat('ddd D') }}
+                    </span>
+
+                    <div class="my-3">
+                        @if($forecast['condition'] === 'sunny')
+                            <x-heroicon-o-sun class="w-10 h-10 text-yellow-500" />
+                        @elseif($forecast['condition'] === 'rainy')
+                            <x-heroicon-o-cloud-arrow-down class="w-10 h-10 text-blue-500" />
+                        @else
+                            <x-heroicon-o-cloud class="w-10 h-10 text-gray-400" />
+                        @endif
+                    </div>
+
+                    <div class="text-2xl font-bold">{{ $forecast['temp'] }}°C</div>
+
+                    <div class="mt-2 text-xs space-y-1">
+                        <div class="flex items-center justify-center text-blue-600">
+                            <x-heroicon-m-drop class="w-3 h-3 mr-1" />
+                            {{ $forecast['proba'] }}%
+                        </div>
+                        <div class="text-gray-400">
+                            {{ $forecast['wind'] }} m/s
+                        </div>
+                    </div>
+                </div>
+            @endforeach
         </div>
-
-        <script>
-            // On attend que tout soit chargé, y compris les scripts du Body End
-            window.addEventListener('load', function() {
-                initLeafletWidget();
-            });
-
-            // On définit la fonction globalement pour pouvoir la rappeler si besoin
-            function initLeafletWidget() {
-                const mapId = "map-{{ $record->id }}";
-                const points = @json($points);
-                const nom = "{{ $nom }}";
-
-                const container = document.getElementById(mapId);
-                if (!container || points.length === 0) return;
-
-                // Si une carte existe déjà sur cet élément, on ne fait rien
-                if (container._leaflet_id) return;
-
-                const map = L.map(mapId, {
-                    zoomControl: true,
-                    attributionControl: false
-                });
-
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 19
-                }).addTo(map);
-
-                const polygon = L.polygon(points, {
-                    color: '#fbbf24', // Ambre comme ton thème primary
-                    fillOpacity: 0.3,
-                    weight: 3
-                }).addTo(map);
-
-                // On ajuste la vue
-                map.fitBounds(polygon.getBounds(), { padding: [20, 20] });
-
-                // On force le rafraîchissement des tuiles
-                setTimeout(() => {
-                    map.invalidateSize();
-                }, 200);
-            }
-
-            // Pour Filament : au cas où le chargement DOM est déjà passé
-            if (document.readyState === "complete") {
-                initLeafletWidget();
-            }
-        </script>
-
-        <style>
-            /* Correction indispensable pour l'affichage des tuiles avec Tailwind */
-            .leaflet-container img {
-                max-width: none !important;
-                max-height: none !important;
-            }
-        </style>
     </x-filament::section>
 </x-filament-widgets::widget>
