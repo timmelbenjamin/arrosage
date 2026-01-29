@@ -38,9 +38,9 @@ class SousZone extends Model
     public static function getKcValue(string $type): float
     {
         return match ($type) {
-            'PELOUSE'    => 1.0,
-            'FLORAL'     => 1.2,
-            'ARBRE'      => 0.75,
+            'PELOUSE'    => 0.6,
+            'FLORAL'     => 0.85,
+            'ARBRE'      => 1.05,
             default      => 1.0,
         };
     }
