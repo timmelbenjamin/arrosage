@@ -22,21 +22,30 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase tracking-wider text-slate-400 pl-1">Sous-Zone associée</label>
-                    <div class="relative">
-                        <select id="sousZoneSelect" name="sous_zones_id" required
-                            class="w-full bg-white border-none rounded-2xl py-4 px-6 shadow-sm focus:ring-2 focus:ring-emerald-500 transition-all appearance-none cursor-pointer">
-                            @foreach($sousZones as $sz)
-                                <option value="{{ $sz->id }}" {{ old('sous_zones_id', request('sous_zones_id', $station->{'sous_zones_id'})) == $sz->id ? 'selected' : '' }}>
-                                    {{ $sz->nom }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-300">
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </div>
-                    </div>
-                </div>
+    <label class="text-xs font-bold uppercase tracking-wider text-slate-400 pl-1">Sous-Zone associée</label>
+    <div class="relative">
+        <select id="sousZoneSelect" name="sous_zones_id" required
+            class="w-full bg-white border-none rounded-2xl py-4 px-6 shadow-sm focus:ring-2 focus:ring-emerald-500 transition-all appearance-none cursor-pointer">
+            
+            <option value="">Choisir une sous-zone...</option>
+
+            @foreach($zones as $zone)
+                <optgroup label="📍 {{ strtoupper($zone->nom) }} —————">
+                    @foreach($zone->sousZones as $sz)
+                        <option value="{{ $sz->id }}" 
+                            {{ old('sous_zones_id', request('sous_zones_id', $station->sous_zones_id)) == $sz->id ? 'selected' : '' }}>
+                            {{ $sz->nom }}
+                        </option>
+                    @endforeach
+                </optgroup>
+            @endforeach
+
+        </select>
+        <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-300">
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+        </div>
+    </div>
+</div>
 
                 <div class="space-y-2">
                     <label class="text-xs font-bold uppercase tracking-wider text-slate-400 pl-1">Type de diffusion</label>

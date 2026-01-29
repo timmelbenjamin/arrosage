@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Station;
 use App\Models\SousZone;
 use Illuminate\Http\Request;
-use App\Http\Requests\StationRequest; 
+use App\Http\Requests\StationRequest;
+use App\Models\Zone;
 
 class StationController extends Controller
 {
@@ -16,7 +17,8 @@ class StationController extends Controller
 
     public function create()
     {
-        return view('stations.create', ['sousZones' => SousZone::all()]);
+        $zones = Zone::with('sousZones')->get();
+        return view('stations.create', compact('zones'));
     }
 
     public function selectPosition($sousZoneId)
@@ -32,9 +34,9 @@ class StationController extends Controller
     public function store(StationRequest $request)
     {
         $data = $request->validated();
-        
+
         $specs = Station::getSpecsByType($request->type);
-        
+
         Station::create(array_merge($data, $specs));
 
         return redirect()->route('stations.index')->with('success', 'Station créée !');
@@ -43,9 +45,9 @@ class StationController extends Controller
     public function edit(Station $station)
     {
         return view('stations.edit', [
-            'station' => $station,
-            'sousZones' => SousZone::all()
-        ]);
+        'station'   => $station,
+        'zones'     => Zone::with('sousZones')->get()
+    ]);
     }
 
     public function update(StationRequest $request, Station $station)
