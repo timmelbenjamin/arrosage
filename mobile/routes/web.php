@@ -36,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::get('stations/select-position/{sousZoneId}', [StationController::class, 'selectPosition'])->name('stations.select-position');
 
     Route::resource('capteurs', CapteurController::class);
+    Route::post('/capteurs/{capteur}/associer', [CapteurController::class, 'associerStations'])->name('capteurs.associer');
 });
 
 Route::middleware('guest')->group(function () {

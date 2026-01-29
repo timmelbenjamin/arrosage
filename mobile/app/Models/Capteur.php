@@ -11,4 +11,14 @@ class Capteur extends Model
     public $timestamps = false;
 
     protected $fillable = ['deviceName', 'bat', 'temp', 'hum', 'conduct', 'latitude', 'longitude', 'time'];
+
+    public function sousZone()
+    {
+        return $this->belongsTo(SousZone::class, 'id_sous_zone');
+    }
+
+    public function stations()
+{
+    return $this->hasMany(Station::class, 'id_capteur');
+}
 }

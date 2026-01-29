@@ -13,6 +13,7 @@ class Station extends Model
     protected $fillable = [
         'nom',
         'sous_zones_id', 
+        'id_capteur',
         'lat',
         'long',
         'type',
@@ -26,6 +27,11 @@ class Station extends Model
     {
         return $this->belongsTo(SousZone::class, 'sous_zones_id');
     }
+
+    public function capteur()
+{
+    return $this->belongsTo(Capteur::class, 'id_capteur');
+}
 
     protected $casts = [
         'lat' => 'double',

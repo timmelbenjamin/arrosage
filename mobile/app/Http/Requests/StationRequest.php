@@ -16,6 +16,7 @@ class StationRequest extends FormRequest
         return [
             'nom' => 'required|string|max:255',
             'sous_zones_id' => 'required|exists:sous_zones,id',
+            'id_capteur' => 'nullable|exists:capteurs,id',
             'type' => 'required|string',
             'lat' => 'required|numeric',
             'long' => 'required|numeric',
