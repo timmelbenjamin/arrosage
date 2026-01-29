@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('capteurs', function (Blueprint $table) {
-            $table->foreignId('id_sous_zone')->constrained('sous_zones')->onDelete('cascade');
+        Schema::table('stations', function (Blueprint $table) {
+            $table->foreignId('id_capteur')->nullable()->constrained('capteurs')->onDelete('set null');
         });
     }
 
@@ -21,9 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('capteurs', function (Blueprint $table) {
-            $table->dropForeign(['id_sous_zone']);
-            $table->dropColumn('id_sous_zone');
+        Schema::table('stations', function (Blueprint $table) {
+            //
         });
     }
 };

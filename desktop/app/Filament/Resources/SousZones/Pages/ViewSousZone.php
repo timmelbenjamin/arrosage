@@ -3,11 +3,11 @@
 namespace App\Filament\Resources\SousZones\Pages;
 
 use App\Filament\Resources\SousZones\SousZoneResource;
-use App\Filament\Widgets\LastMeasurementsTable;
 use App\Filament\Widgets\MapDetailWidget;
-use App\Filament\Widgets\SousZoneDecisionsTable;
+use App\Filament\Widgets\LastMeasurementsTable;
 use App\Filament\Widgets\TempHumidityChart;
 use App\Filament\Widgets\WaterLevelChart;
+use App\Filament\Widgets\SousZoneDecisionsTable;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
@@ -19,39 +19,42 @@ class ViewSousZone extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            // Ajoute le bouton Modifier
             EditAction::make()
                 ->label('Modifier la sous-zone')
                 ->color('primary')
                 ->icon('heroicon-m-pencil-square'),
-
-            // Ajoute le bouton Supprimer
             DeleteAction::make()
                 ->icon('heroicon-m-trash'),
         ];
     }
-    public function getHeaderWidgets(): array
+
+    /**
+     * Liste des widgets à afficher en haut de page
+     */
+    protected function getHeaderWidgets(): array
     {
         return [
-            // On utilise ::make() pour injecter le record actuel dans chaque widget
-            MapDetailWidget::make([
-                'record' => $this->getRecord(),
-            ]),
-            LastMeasurementsTable::make([
-                'record' => $this->getRecord(),
-            ]),
-            TempHumidityChart::make([
-                'record' => $this->getRecord(),
-            ]),
-            WaterLevelChart::make([
-                'record' => $this->getRecord(),
-            ]),
-            SousZoneDecisionsTable::make([
-            'record' => $this->getRecord(),
-            ]),
+            MapDetailWidget::class,
+            LastMeasurementsTable::class,
+            TempHumidityChart::class,
+            WaterLevelChart::class,
+            SousZoneDecisionsTable::class,
         ];
     }
 
+    /**
+     * Envoie automatiquement le 'record' à tous les widgets déclarés ci-dessus
+     */
+    protected function getHeaderWidgetsData(): array
+    {
+        return [
+            'record' => $this->getRecord(),
+        ];
+    }
+
+    /**
+     * Définit la grille des widgets (2 colonnes)
+     */
     public function getColumns(): int | string | array
     {
         return 2;

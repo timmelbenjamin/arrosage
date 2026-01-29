@@ -18,7 +18,8 @@ class Station extends Model
         'type',
         'debit',
         'uniformite',
-        'RU_mm'
+        'RU_mm',
+        'id_capteur'
     ];
 
     protected $casts = [
@@ -42,5 +43,10 @@ class Station extends Model
     public function stationMesures()
     {
         return $this->hasMany(StationMesure::class, 'id_station');
+    }
+
+    public function capteur()
+    {
+        return $this->belongsTo(\App\Models\Capteur::class, 'id_capteur');
     }
 }

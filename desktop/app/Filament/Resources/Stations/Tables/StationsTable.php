@@ -18,6 +18,13 @@ class StationsTable
                     ->label('Nom')
                     ->searchable(),
 
+                TextColumn::make('capteur.deviceName')
+                    ->label('Capteur')
+                    ->searchable()
+                    ->sortable()
+                    ->placeholder('Aucun')
+                    ->toggleable(),
+
                 TextColumn::make('sousZone.nom')
                     ->label('Sous-zone')
                     ->searchable()

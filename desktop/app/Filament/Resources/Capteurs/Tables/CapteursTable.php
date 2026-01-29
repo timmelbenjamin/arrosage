@@ -14,25 +14,42 @@ class CapteursTable
     {
         return $table
             ->columns([
-                TextColumn::make('nom')
-                    ->label('Nom')
+                TextColumn::make('deviceName')
+                    ->label('Nom du capteur')
                     ->searchable(),
 
-                TextColumn::make('station.nom')
-                    ->label('Station')
+                TextColumn::make('sousZone.nom')
+                    ->label('Sous-zone')
                     ->searchable()
                     ->sortable(),
 
-                TextColumn::make('lat')
-                    ->label('Lattitude')
+                TextColumn::make('latitude')
+                    ->label('Latitude')
                     ->searchable(),
 
-                TextColumn::make('long')
+                TextColumn::make('longitude')
                     ->label('Longitude')
                     ->searchable(),
 
                 TextColumn::make('bat')
                     ->label('Batterie')
+                    ->searchable(),
+
+                TextColumn::make('temp')
+                    ->label('Température')
+                    ->searchable(),
+
+                TextColumn::make('hum')
+                    ->label('Humidité')
+                    ->searchable(),
+
+                TextColumn::make('conduct')
+                    ->label('Conductivité')
+                    ->searchable(),
+
+                TextColumn::make('time')
+                    ->label('Horodatage')
+                    ->dateTime()
                     ->searchable(),
 
             ])

@@ -20,7 +20,7 @@ class CapteursResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'nom';
+    protected static ?string $recordTitleAttribute = 'deviceName';
 
     public static function form(Schema $schema): Schema
     {

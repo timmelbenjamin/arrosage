@@ -41,7 +41,7 @@ class LastMeasurementsTable extends BaseWidget
                 ->label('Date/Heure')
                 ->dateTime('d/m/Y H:i')
                 ->sortable(),
-            Tables\Columns\TextColumn::make('capteur.nom')
+            Tables\Columns\TextColumn::make('capteur.deviceName')
                 ->label('Capteur')
                 ->badge(),
             Tables\Columns\TextColumn::make('temp_c')
@@ -58,7 +58,7 @@ class LastMeasurementsTable extends BaseWidget
         ->filters([
             Tables\Filters\SelectFilter::make('id_capteurs')
                 ->label('Capteur')
-                ->options(fn() => Capteur::pluck('nom', 'id'))
+                ->options(fn() => Capteur::pluck('deviceName', 'id'))
         ])
         ->paginated(false);
 }

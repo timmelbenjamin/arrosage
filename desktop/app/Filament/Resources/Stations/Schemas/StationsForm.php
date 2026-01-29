@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Stations\Schemas;
 
+use App\Models\Capteur;
 use App\Models\SousZone;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -58,6 +59,12 @@ class StationsForm
                     ->required()
                     ->numeric()
                     ->step(0.01),
+
+                Select::make('id_capteur')
+                    ->label('Capteur')
+                    ->options(Capteur::pluck('deviceName', 'id'))
+                    ->searchable()
+                    ->placeholder('Sélectionner un capteur'),
             ]);
     }
 }

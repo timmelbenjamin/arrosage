@@ -12,18 +12,26 @@ class Capteur extends Model
     protected $table = 'capteurs';
 
     protected $fillable = [
-        'id_station',
         'id_sous_zone',
-        'nom',
+        'deviceName',
         'bat',
-        'lat',
-        'long'
+        'latitude',
+        'longitude',
+        'temp',
+        'hum',
+        'conduct',
+        'time'
     ];
 
-    public function station()
-    {
-        return $this->belongsTo(Station::class, 'id_station');
-    }
+    protected $casts = [
+        'bat' => 'decimal:2',
+        'latitude' => 'decimal:8',
+        'longitude' => 'decimal:8',
+        'temp' => 'decimal:2',
+        'hum' => 'decimal:2',
+        'conduct' => 'decimal:2',
+        'time' => 'datetime',
+    ];
 
     public function sousZone()
     {
@@ -32,6 +40,6 @@ class Capteur extends Model
 
     public function mesures()
     {
-        return $this->hasMany(Mesure::class, 'id_capteur');
+        return $this->hasMany(Mesure::class, 'id_capteurs');
     }
 }

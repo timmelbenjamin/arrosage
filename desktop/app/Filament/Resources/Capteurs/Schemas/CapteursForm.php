@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Capteurs\Schemas;
 
-use App\Models\Station;
+use App\Models\SousZone;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -13,33 +13,53 @@ class CapteursForm
     {
         return $schema
             ->components([
-                TextInput::make('nom')
-                    ->label('Nom')
+                TextInput::make('deviceName')
+                    ->label('Nom du capteur')
                     ->required()
+                    ->unique(ignoreRecord: true)
                     ->maxLength(255),
 
-                Select::make('station_id')
-                    ->label('Station')
-                    ->options(Station::pluck('nom', 'id'))
+                Select::make('id_sous_zone')
+                    ->label('Sous-zone')
+                    ->options(SousZone::pluck('nom', 'id'))
                     ->required()
                     ->searchable(),
 
-                TextInput::make('lat')
+                TextInput::make('latitude')
                     ->label('Latitude')
                     ->required()
                     ->numeric()
-                    ->step(0.0000001),
+                    ->step(0.00000001),
 
-                TextInput::make('long')
+                TextInput::make('longitude')
                     ->label('Longitude')
                     ->required()
                     ->numeric()
-                    ->step(0.0000001),
+                    ->step(0.00000001),
 
                 TextInput::make('bat')
-                    ->label('Batterie')
+                    ->label('Niveau batterie')
                     ->required()
-                    ->maxLength(255),
+                    ->numeric()
+                    ->step(0.01),
+
+                TextInput::make('temp')
+                    ->label('Température')
+                    ->numeric()
+                    ->step(0.01),
+
+                TextInput::make('hum')
+                    ->label('Humidité')
+                    ->numeric()
+                    ->step(0.01),
+
+                TextInput::make('conduct')
+                    ->label('Conductivité')
+                    ->numeric()
+                    ->step(0.01),
+
+                \Filament\Forms\Components\DateTimePicker::make('time')
+                    ->label('Horodatage'),
 
             ]);
     }

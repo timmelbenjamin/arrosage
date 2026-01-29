@@ -12,12 +12,32 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('capteurs', function (Blueprint $table) {
+            // Identifiant unique (ex: 54)
             $table->id();
-            $table->string('nom');
-            $table->integer('bat');
-            $table->decimal('lat', 10, 7);
-            $table->decimal('long', 10, 7);
+
+            // Nom technique du capteur (ex: Dragino_LSE01...)
+            $table->string('deviceName')->unique();
+
+            // Tension batterie (ex: 3.28)
+            $table->decimal('bat', 5, 2)->nullable();
+
+            // Données de mesures
+            $table->decimal('temp', 5, 2)->nullable(); // Température du sol
+            $table->decimal('hum', 5, 2)->nullable();  // Humidité du sol
+            $table->decimal('conduct', 8, 2)->nullable(); // Conductivité
+
+            // Géolocalisation précise (ex: 48.81638000)
+            $table->decimal('latitude', 10, 8);
+            $table->decimal('longitude', 11, 8);
+
+            // Horodatage du relevé capteur
+            $table->timestamp('time')->nullable();
+
+            // Timestamps Laravel (created_at, updated_at)
             $table->timestamps();
+
+            // Liaison avec la zone (ex: 25)
+            $table->unsignedBigInteger('id_sous_zone')->nullable();
         });
     }
 

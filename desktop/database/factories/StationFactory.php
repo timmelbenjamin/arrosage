@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Station;
 use App\Models\SousZone;
+use App\Models\Capteur;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class StationFactory extends Factory
@@ -26,9 +27,10 @@ class StationFactory extends Factory
         return [
             'nom' => $this->faker->word(),
             'sous_zones_id' => SousZone::factory(),
+            'id_capteur' => $this->faker->optional(0.7)->randomElement(Capteur::pluck('id')->toArray()),
             'lat' => $lat,
             'long' => $lng,
-            'type' => $this->faker->randomElement(['type1', 'type2', 'type3']),
+            'type' => $this->faker->randomElement(['Goutte-à-goutte', 'Aspersseur', 'Micro-asperseur']),
             'debit' => $this->faker->randomFloat(2, 0, 100),
             'uniformite' => $this->faker->randomFloat(2, 0, 100),
             'RU_mm' => $this->faker->randomFloat(2, 0, 50),

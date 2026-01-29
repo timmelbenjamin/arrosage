@@ -13,23 +13,12 @@ class CapteurFactory extends Factory
 
     public function definition(): array
     {
-        // Base coordinates around Strasbourg (48.817, 7.783)
-        $baseLat = 48.817;
-        $baseLng = 7.783;
-
-        // Small offset for capteurs (up to 1 km)
-        $latOffset = $this->faker->randomFloat(4, -0.009, 0.009);
-        $lngOffset = $this->faker->randomFloat(4, -0.014, 0.014);
-
-        $lat = $baseLat + $latOffset;
-        $lng = $baseLng + $lngOffset;
-
         return [
             'id_sous_zone' => SousZone::factory(),
-            'nom' => $this->faker->word(),
-            'bat' => $this->faker->randomFloat(2, 0, 100),
-            'lat' => $lat,
-            'long' => $lng,
+            'deviceName' => $this->faker->unique()->word() . '_' . $this->faker->randomNumber(3),
+            'bat' => $this->faker->randomFloat(2, 2.5, 4.2),
+            'latitude' => $this->faker->latitude(48.8, 48.9),
+            'longitude' => $this->faker->longitude(7.7, 7.8),
         ];
     }
 }
