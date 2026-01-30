@@ -43,22 +43,25 @@ class Station extends Model
 
     public static function getSpecsByType(string $type): array
 {
-    return match ($type) {
-        'goutte à goutte' => [
-            'debit'      => 2.5,
-            'uniformite' => 95,
-            'RU_mm'      => 10,
-        ],
-        'à flot' => [
-            'debit'      => 1200,
-            'uniformite' => 60,
-            'RU_mm'      => 40,
-        ],
-        default => [
-            'debit'      => 0,
-            'uniformite' => 0,
-            'RU_mm'      => 0,
-        ]
-    };
+return match ($type) {
+    'goutte à goutte' => [
+        'debit'      => 0.03,   
+        'uniformite' => 90,     
+        'RU_mm'      => 10,     
+    ],
+
+    'à flot' => [
+        'debit'      => 15,     
+        'uniformite' => 55,     
+        'RU_mm'      => 50,     
+    ],
+
+    default => [
+        'debit'      => 0,
+        'uniformite' => 0,
+        'RU_mm'      => 0,
+    ],
+};
+
 }
 }
