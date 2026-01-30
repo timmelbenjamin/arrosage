@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 // Ajoute ta planification ici
 Schedule::command('app:fetch-weather')->dailyAt('03:50');
+Schedule::command('app:calcul-bilan')->dailyAt('04:00');
