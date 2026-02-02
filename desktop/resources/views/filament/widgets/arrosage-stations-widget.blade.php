@@ -163,9 +163,23 @@
                 @foreach($records as $record)
                     @php
                         $isRunning = in_array($record->id, $runningStations);
-                        $temps = ($record->station && $record->station->debit > 0)
+                        // 1. Calculer le total en minutes
+                        $minutesTotal = ($record->station && $record->station->debit > 0)
                             ? round($record->volume / $record->station->debit)
                             : 0;
+
+                        // 2. Formater le texte (Heures vs Minutes)
+                        if ($minutesTotal >= 60) {
+                            $heures = floor($minutesTotal / 60);
+                            $minutesRestantes = $minutesTotal % 60;
+                            // Ex: "1h 30" ou "2h"
+                            $tempsAffiche = $minutesRestantes > 0 
+                                ? "{$heures}h {$minutesRestantes}min" 
+                                : "{$heures}h";
+                        } else {
+                            // Ex: "45 min"
+                            $tempsAffiche = "{$minutesTotal} min";
+                        }
                     @endphp
 
                     <div class="control-card {{ $isRunning ? 'is-running' : '' }}">
@@ -182,7 +196,7 @@
                                 @else
                                     <span>{{ $record->station->sousZone->nom ?? 'Zone N/A' }}</span>
                                     <span class="separator">•</span>
-                                    <span>{{ $temps }} min</span>
+                                    <span>{{ $tempsAffiche }}</span>
                                 @endif
                             </div>
                         </div>

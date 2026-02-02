@@ -23,7 +23,7 @@ class TempHumidityChart extends ChartWidget
 
     protected function getData(): array
     {
-        $data = Mesure::where('created_at', '>=', now()->subDay())
+        $data = Mesure::where('created_at', '>=', now()->subDay(7))
             ->when($this->record, function ($query) {
                 $query->whereHas('capteur', function ($q) {
                     $q->where('id_sous_zone', $this->record->id);
