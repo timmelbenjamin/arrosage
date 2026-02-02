@@ -81,7 +81,7 @@ public function handle()
                 $ratio = ($ruMax > 0) ? ($stockFin / $ruMax) : 0;
 
                 // --- C. DÉCISION (ORDRE MÉTÉO D'ABORD) ---
-                $decision = "annuler";
+                $decision = "pas arrosage";
                 $volume = 0;
 
                 $seuilBas = (float) $zone->seuil_bas / 100;
@@ -96,7 +96,7 @@ public function handle()
                 }
                 // 2. SINON : EST-CE QUE LE SOL EST SEC ?
                 elseif ($ratio < $seuilBas) {
-                    $decision = "arroser";
+                    $decision = "arrosage";
                     $this->info("   🌵 Sol Sec (" . round($ratio*100) . "%) -> ARROSER");
                     
                     // Calcul du besoin
@@ -121,7 +121,7 @@ public function handle()
                 }
                 // 3. SINON : TOUT VA BIEN
                 else {
-                    $decision = "annuler";
+                    $decision = "pas arrosage";
                 }
 
                 // --- SAUVEGARDE ---
