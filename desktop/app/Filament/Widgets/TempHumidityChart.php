@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use Filament\Widgets\ChartWidget;
 use App\Models\Mesure;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,19 +12,22 @@ class TempHumidityChart extends ChartWidget
 {
     public ?Model $record = null;
 
+    protected ?string $heading = 'Moyennes horaires';
+    protected ?string $maxHeight = '300px';
+    protected static bool $isDiscovered = false;
+
     public function getHeading(): ?string
     {
+        // Cette méthode écrase la propriété $heading si un record est présent
         return $this->record
             ? "Moyennes horaires : {$this->record->nom}"
             : "Moyennes horaires (Global)";
     }
 
-    protected ?string $maxHeight = '300px';
-    protected static bool $isDiscovered = false;
-
     protected function getData(): array
     {
-        $data = Mesure::where('created_at', '>=', now()->subDay(7))
+        // On récupère les données des 7 derniers jours
+        $data = Mesure::where('created_at', '>=', now()->subDays(7))
             ->when($this->record, function ($query) {
                 $query->whereHas('capteur', function ($q) {
                     $q->where('id_sous_zone', $this->record->id);
@@ -56,7 +60,11 @@ class TempHumidityChart extends ChartWidget
                     'tension' => 0.4,
                 ],
             ],
-            'labels' => $data->pluck('hour')->map(fn($h) => \Carbon\Carbon::parse($h)->format('H:i'))->toArray(),
+            // --- C'EST ICI QUE ÇA CHANGE ---
+            'labels' => $data->pluck('hour')->map(function ($h) {
+                // On formate la date en français : "Jeu 14h" ou "Ven 08h"
+                return Carbon::parse($h)->locale('fr')->translatedFormat('D H\h'); 
+            })->toArray(),
         ];
     }
 
@@ -66,8 +74,26 @@ class TempHumidityChart extends ChartWidget
     {
         return [
             'scales' => [
-                'y' => ['type' => 'linear', 'display' => true, 'position' => 'left', 'title' => ['display' => true, 'text' => '°C']],
-                'y1' => ['type' => 'linear', 'display' => true, 'position' => 'right', 'title' => ['display' => true, 'text' => '%'], 'grid' => ['drawOnChartArea' => false]],
+                'y' => [
+                    'type' => 'linear', 
+                    'display' => true, 
+                    'position' => 'left', 
+                    'title' => ['display' => true, 'text' => '°C']
+                ],
+                'y1' => [
+                    'type' => 'linear', 
+                    'display' => true, 
+                    'position' => 'right', 
+                    'title' => ['display' => true, 'text' => '%'], 
+                    'grid' => ['drawOnChartArea' => false]
+                ],
+            ],
+            // Optionnel : permet d'afficher plus d'infos quand on passe la souris
+            'plugins' => [
+                'tooltip' => [
+                    'mode' => 'index',
+                    'intersect' => false,
+                ],
             ],
         ];
     }
