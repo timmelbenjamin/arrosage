@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Hagu\'N\'eau')
             ->id('admin')
             ->path('admin')
+            ->favicon(asset('logo.ico'))
             ->login()
             ->colors([
                 'primary' => Color::Amber,
