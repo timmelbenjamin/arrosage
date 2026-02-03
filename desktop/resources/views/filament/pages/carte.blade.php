@@ -168,7 +168,7 @@ if (zone.sous_zones) {
         // 3. ACTIONS AU CLIC SUR LA SOUS-ZONE
         subPoly.on('click', (ev) => {
             L.DomEvent.stopPropagation(ev);
-            window.location.href = `/admin/sous-zones/${sub.id}`;
+            window.location.href = `./sous-zones/${sub.id}`;
         });
 
         // 4. DESSINER LES STATIONS (SI ELLES EXISTENT)
