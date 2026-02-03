@@ -27,6 +27,8 @@ class FetchWeather extends Command
         $this->info("Récupération des données météo...");
 
         try {
+
+        DB::table('meteo_previsions')->truncate();
             $response = Http::withoutVerifying()->get("https://api.open-meteo.com/v1/forecast", [
                 'latitude'  => 48.8122,
                 'longitude' => 2.3522,
