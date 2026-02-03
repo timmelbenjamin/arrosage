@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\BilanHydrique;
+use Carbon\Traits\Timestamp;
 use Filament\Notifications\Notification;
 use Filament\Widgets\Widget;
 
@@ -49,6 +50,7 @@ class ArrosageStationsWidget extends Widget
                 ->where('decision', 'arrosage')
                 ->with(['station.sousZone'])
                 ->latest('created_at')
+                ->whereDate('timestamp', today())
                 ->get(),
         ];
     }
