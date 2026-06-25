@@ -57,12 +57,20 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->renderHook(
+                'panels::auth.login.form.after',
+                fn(): string => '<div style="text-align: center; margin-top: 1.5rem;">
+                        <a href="https://sae501-arrosage.trebes.etu.mmi-unistra.fr/mobile/public/login" style="color: #d97706; text-decoration: underline; font-size: 0.875rem;">
+                            Accéder à la version mobile
+                        </a>
+                      </div>',
+            )
+            ->renderHook(
                 'panels::head.end',
-                fn (): string => '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />',
+                fn(): string => '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />',
             )
             ->renderHook(
                 'panels::body.end',
-                fn (): string => '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>',
+                fn(): string => '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>',
             );
     }
 }

@@ -39,5 +39,9 @@
                 <a href="{{ route('register') }}" class="text-blue-600 font-bold underline decoration-blue-200 underline-offset-4">S'inscrire</a>
             </p>
         </div>
+        <div class="mt-auto text-center pb-6">
+            <a href="https://sae501-arrosage.trebes.etu.mmi-unistra.fr/desktop/public/admin/login" class="text-blue-600 font-bold underline decoration-blue-200 underline-offset-4">Accéder à la version desktop</a>
+            </p>
+        </div>
     </div>
 </x-app-layout>
